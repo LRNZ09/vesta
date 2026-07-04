@@ -1,0 +1,21 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma
+    restart: unless-stopped
+
+    networks:
+      - traefik
+
+    volumes:
+      - ./data:/app/data
+
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.status.rule: Host(`status.admin.lorenzopieri.dev`)
+      traefik.http.routers.status.entrypoints: websecure
+      traefik.http.routers.status.tls: "true"
+      traefik.http.services.status.loadbalancer.server.port: "3001"
+
+networks:
+  traefik:
+    external: true
